@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SocialBest Downloader - YouTube Video, Shorts & Audio Extractor</title>
+  <title>SocialBest Downloader - TikTok Video &amp; Photo Carousel Downloader</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -260,10 +260,10 @@
       <div class="text-center mb-10">
         <span class="text-xs font-extrabold uppercase tracking-widest text-[#FF0033]">Instant Browser Media Extractor</span>
         <h1 class="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
-          YouTube <span class="text-[#FF0033]">Video &amp; Shorts</span> Downloader
+          TikTok <span class="text-[#FF0033]">Video &amp; Photo</span> Downloader
         </h1>
         <p class="mt-3 text-sm sm:text-base text-[#3F3F46] max-w-xl mx-auto font-medium">
-          Paste a public YouTube video or Shorts URL below to inspect available resolutions and audio formats.
+          Paste a public TikTok video or photo carousel link below to extract HD MP4 videos and individual slideshow photos.
         </p>
       </div>
 
@@ -274,7 +274,7 @@
               id="urlInput"
               type="url"
               required
-              placeholder="Paste YouTube video or Shorts link (watch?v= or /shorts/)..."
+              placeholder="Paste TikTok video or /photo/ carousel link (tiktok.com or vm.tiktok.com)..."
               class="flex-grow bg-[#F8FAFC] border border-[#CBD5E1] focus:border-[#0A0A0A] focus:outline-none rounded-xl px-4 py-3.5 text-sm sm:text-base text-[#0A0A0A] placeholder-[#71717A] font-medium"
             />
             <button id="pasteBtn" type="button" class="bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] text-[#0A0A0A] font-bold text-sm px-5 py-3.5 rounded-xl transition shrink-0">
@@ -289,6 +289,12 @@
 
         <div id="resultArea" class="hidden mt-6 pt-6 border-t border-[#E4E4E7] space-y-5">
           <div id="videoMeta" class="flex flex-col sm:flex-row gap-4 items-start bg-[#F8FAFC] border border-[#E4E4E7] rounded-xl p-4"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-[#0A0A0A]">Extracted Media Files</h4>
+            <button id="downloadAllBtn" type="button" class="hidden bg-[#0A0A0A] hover:bg-[#27272A] text-white font-bold text-xs px-4 py-2 rounded-lg transition">
+              Download All Photos
+            </button>
+          </div>
           <div id="formatsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
       </div>
@@ -302,18 +308,18 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm">
             <div class="w-9 h-9 rounded-xl bg-[#0A0A0A] text-white font-extrabold flex items-center justify-center text-sm mb-3">1</div>
-            <h3 class="font-bold text-[#0A0A0A] mb-1.5">Copy YouTube Link</h3>
-            <p class="text-sm text-[#3F3F46] leading-relaxed">Copy a public YouTube video or Shorts URL from the Share menu or browser address bar.</p>
+            <h3 class="font-bold text-[#0A0A0A] mb-1.5">Copy TikTok Link</h3>
+            <p class="text-sm text-[#3F3F46] leading-relaxed">Tap Share on any public TikTok video or photo slideshow and select Copy Link.</p>
           </div>
           <div class="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm">
             <div class="w-9 h-9 rounded-xl bg-[#FF0033] text-white font-extrabold flex items-center justify-center text-sm mb-3">2</div>
             <h3 class="font-bold text-[#0A0A0A] mb-1.5">Paste &amp; Extract</h3>
-            <p class="text-sm text-[#3F3F46] leading-relaxed">Paste the link into the box above and click Extract to load video details and options.</p>
+            <p class="text-sm text-[#3F3F46] leading-relaxed">Paste the TikTok URL into the box above and click Extract to load the video or carousel slides.</p>
           </div>
           <div class="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm">
             <div class="w-9 h-9 rounded-xl bg-[#0A0A0A] text-white font-extrabold flex items-center justify-center text-sm mb-3">3</div>
-            <h3 class="font-bold text-[#0A0A0A] mb-1.5">Pick Quality &amp; Save</h3>
-            <p class="text-sm text-[#3F3F46] leading-relaxed">Choose MP4 video quality or MP3 audio and download the file directly.</p>
+            <h3 class="font-bold text-[#0A0A0A] mb-1.5">Save MP4 or Photos</h3>
+            <p class="text-sm text-[#3F3F46] leading-relaxed">Click Download on the MP4 video or save individual high-resolution carousel photos directly.</p>
           </div>
         </div>
       </section>
@@ -334,7 +340,7 @@
         <a href="blog.html" class="hover:text-[#FF0033] transition">Blog &amp; Guides</a>
       </div>
       <p class="text-xs text-[#52525B] pt-1">
-        SocialBest Downloader is not affiliated with YouTube or Google LLC. Please respect creator copyrights and only extract public content you have rights to download.
+        SocialBest Downloader is not affiliated with TikTok or ByteDance Ltd. Please respect creator copyrights and only extract public content you have rights to download.
       </p>
     </div>
   </footer>
@@ -379,6 +385,7 @@
       document.getElementById('mobileMenu')?.classList.toggle('hidden');
     });
 
+    // If your Vercel backend is deployed on a separate URL, set it here (e.g. 'https://your-tiktok-api.vercel.app')
     const API_BASE = '';
     const pasteBtn = document.getElementById('pasteBtn');
     const urlInput = document.getElementById('urlInput');
@@ -388,13 +395,16 @@
     const resultArea = document.getElementById('resultArea');
     const videoMeta = document.getElementById('videoMeta');
     const formatsList = document.getElementById('formatsList');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+
+    let currentExtractedItems = [];
 
     pasteBtn?.addEventListener('click', async () => {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
           urlInput.value = text.trim();
-          statusMsg.textContent = 'Pasted YouTube link from clipboard.';
+          statusMsg.textContent = 'Pasted TikTok link from clipboard.';
           statusMsg.className = 'text-xs sm:text-sm text-[#0A0A0A] font-semibold min-h-[20px]';
         }
       } catch {
@@ -403,40 +413,65 @@
       }
     });
 
-    async function triggerDownload(url, quality, isAudio, btnEl) {
-      const prevText = btnEl.textContent;
-      btnEl.disabled = true;
-      btnEl.textContent = 'Preparing...';
-      statusMsg.textContent = `Processing ${isAudio ? 'MP3 audio' : quality} download...`;
+    function sanitizeFilename(name, fallback = 'tiktok_media') {
+      const cleaned = (name || fallback).replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+      return cleaned.slice(0, 60) || fallback;
+    }
+
+    async function downloadDirectFile(mediaUrl, filename, btnEl) {
+      const prevText = btnEl ? btnEl.textContent : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Saving...';
+      }
+      statusMsg.textContent = `Downloading ${filename}...`;
       statusMsg.className = 'text-xs sm:text-sm text-[#0A0A0A] font-semibold min-h-[20px]';
 
       try {
-        const res = await fetch(`${API_BASE}/download`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url, quality: String(quality), is_audio: isAudio })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.download_url) {
-          throw new Error(data.detail || 'Download failed');
+        const response = await fetch(mediaUrl);
+        if (!response.ok) {
+          throw new Error('Direct CDN blocked fetch; opened media in a new tab.');
         }
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
 
-        const link = document.createElement('a');
-        link.href = `${API_BASE}${data.download_url}`;
-        link.download = data.filename || '';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
 
-        statusMsg.textContent = `Download ready: ${data.filename}`;
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        statusMsg.textContent = `Saved ${filename}`;
       } catch (err) {
-        statusMsg.textContent = err.message || 'Could not download file.';
-        statusMsg.className = 'text-xs sm:text-sm text-[#FF0033] font-semibold min-h-[20px]';
+        window.open(mediaUrl, '_blank', 'noopener,noreferrer');
+        statusMsg.textContent = err.message || 'Opened media link in a new tab.';
+        statusMsg.className = 'text-xs sm:text-sm text-[#3F3F46] font-medium min-h-[20px]';
       } finally {
-        btnEl.disabled = false;
-        btnEl.textContent = prevText;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = prevText;
+        }
       }
     }
+
+    downloadAllBtn?.addEventListener('click', async () => {
+      if (!currentExtractedItems.length) return;
+      downloadAllBtn.disabled = true;
+      const origText = downloadAllBtn.textContent;
+      downloadAllBtn.textContent = 'Saving All...';
+
+      for (let i = 0; i < currentExtractedItems.length; i++) {
+        const item = currentExtractedItems[i];
+        await downloadDirectFile(item.url, item.filename, null);
+        await new Promise(r => setTimeout(r, 450));
+      }
+
+      downloadAllBtn.disabled = false;
+      downloadAllBtn.textContent = origText;
+      statusMsg.textContent = `Finished downloading ${currentExtractedItems.length} item(s).`;
+    });
 
     downloadForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -444,71 +479,96 @@
       if (!rawUrl) return;
 
       fetchBtn.disabled = true;
-      statusMsg.textContent = 'Fetching YouTube video info & formats...';
+      fetchBtn.textContent = 'Extracting...';
+      statusMsg.textContent = 'Fetching TikTok media info...';
       statusMsg.className = 'text-xs sm:text-sm text-[#0A0A0A] font-semibold min-h-[20px]';
       resultArea.classList.add('hidden');
+      downloadAllBtn.classList.add('hidden');
       videoMeta.innerHTML = '';
       formatsList.innerHTML = '';
+      currentExtractedItems = [];
 
       try {
-        const res = await fetch(`${API_BASE}/info`, {
+        const res = await fetch(`${API_BASE}/extract`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: rawUrl })
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
-          throw new Error(data.detail || 'Could not extract info from this URL.');
+          throw new Error(data.detail || 'Could not extract media from this TikTok URL.');
         }
 
+        const safeBase = sanitizeFilename(data.title, 'tiktok');
+        const files = Array.isArray(data.files) ? data.files.filter(f => f && f.url) : [];
+
         videoMeta.innerHTML = `
-          ${data.thumbnail ? `<img src="${data.thumbnail}" alt="${data.title || 'Thumbnail'}" class="w-full sm:w-44 h-28 object-cover rounded-lg border border-[#E4E4E7] shrink-0" />` : ''}
+          ${data.thumbnail ? `<img src="${data.thumbnail}" alt="${data.title || 'Preview'}" class="w-full sm:w-44 h-28 object-cover rounded-lg border border-[#E4E4E7] shrink-0" />` : ''}
           <div class="space-y-1">
-            <h3 class="font-extrabold text-base text-[#0A0A0A]">${data.title || 'YouTube Media'}</h3>
-            ${data.uploader ? `<p class="text-xs text-[#3F3F46] font-medium">Channel: ${data.uploader}</p>` : ''}
-            ${data.duration ? `<p class="text-xs text-[#3F3F46] font-medium">Duration: ${data.duration}s</p>` : ''}
+            <h3 class="font-extrabold text-base text-[#0A0A0A]">${data.title || 'TikTok Media'}</h3>
+            ${data.username ? `<p class="text-xs text-[#3F3F46] font-medium">@${data.username}</p>` : ''}
+            <p class="text-xs text-[#3F3F46] font-medium capitalize">Format: ${data.media_type || 'media'} • ${files.length} file(s)</p>
           </div>
         `;
 
-        const options = [
-          { label: 'Best Available MP4', quality: 'best', isAudio: false, sub: 'MP4 • Highest Video + Audio' },
-          ...(data.qualities || []).map(q => ({
-            label: `${q}p MP4`,
-            quality: String(q),
-            isAudio: false,
-            sub: `MP4 • Up to ${q}p`
-          })),
-          { label: 'Audio Track (MP3)', quality: 'best', isAudio: true, sub: 'MP3 • 192kbps Audio' }
-        ];
+        if (!files.length) {
+          throw new Error('No downloadable media URLs found.');
+        }
 
-        options.forEach(opt => {
+        if (files.length > 1) {
+          downloadAllBtn.classList.remove('hidden');
+        }
+
+        files.forEach((item, idx) => {
+          const isPhoto = item.type === 'photo';
+          const ext = isPhoto ? 'jpg' : (item.ext || 'mp4');
+          const label = isPhoto ? `Carousel Photo #${idx + 1}` : 'TikTok Video (MP4)';
+          const sub = isPhoto ? 'JPG • High-Resolution Slide' : 'MP4 • Original Quality';
+          const filename = `${safeBase}_${String(idx + 1).padStart(2, '0')}.${ext}`;
+
+          currentExtractedItems.push({ url: item.url, filename });
+
           const card = document.createElement('div');
           card.className = 'bg-[#F8FAFC] border border-[#E4E4E7] rounded-xl p-3.5 flex items-center justify-between gap-3';
 
+          const leftWrap = document.createElement('div');
+          leftWrap.className = 'flex items-center gap-3 min-w-0';
+
+          if (isPhoto) {
+            const thumb = document.createElement('img');
+            thumb.src = item.url;
+            thumb.alt = label;
+            thumb.className = 'w-12 h-12 rounded-lg object-cover border border-[#E4E4E7] shrink-0';
+            leftWrap.appendChild(thumb);
+          }
+
           const infoDiv = document.createElement('div');
+          infoDiv.className = 'min-w-0';
           infoDiv.innerHTML = `
-            <p class="text-sm font-extrabold text-[#0A0A0A]">${opt.label}</p>
-            <p class="text-xs text-[#3F3F46]">${opt.sub}</p>
+            <p class="text-sm font-extrabold text-[#0A0A0A] truncate">${label}</p>
+            <p class="text-xs text-[#3F3F46]">${sub}</p>
           `;
+          leftWrap.appendChild(infoDiv);
 
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'bg-[#FF0033] hover:bg-[#D90429] text-white font-bold text-xs px-4 py-2 rounded-lg transition shrink-0';
           btn.textContent = 'Download';
-          btn.addEventListener('click', () => triggerDownload(rawUrl, opt.quality, opt.isAudio, btn));
+          btn.addEventListener('click', () => downloadDirectFile(item.url, filename, btn));
 
-          card.appendChild(infoDiv);
+          card.appendChild(leftWrap);
           card.appendChild(btn);
           formatsList.appendChild(card);
         });
 
         resultArea.classList.remove('hidden');
-        statusMsg.textContent = `Loaded video info with ${options.length} download option(s).`;
+        statusMsg.textContent = `Extracted ${files.length} downloadable item(s).`;
       } catch (err) {
-        statusMsg.textContent = err.message || 'Connect backend server (main.py) to extract YouTube links.';
+        statusMsg.textContent = err.message || 'Connect your TikTok backend (main.py) to extract links.';
         statusMsg.className = 'text-xs sm:text-sm text-[#FF0033] font-semibold min-h-[20px]';
       } finally {
         fetchBtn.disabled = false;
+        fetchBtn.textContent = 'Extract';
       }
     });
   </script>
