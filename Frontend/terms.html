@@ -199,8 +199,6 @@
   <!-- FULL NAVBAR -->
   <header class="crystal-navbar w-full sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[86px] flex items-center justify-between gap-3">
-
-      <!-- Left: 3D Badge + SocialBest Downloader -->
       <a href="index.html" class="flex items-center gap-3 group shrink-0">
         <div class="icon-3d-badge w-11 h-11 rounded-2xl flex items-center justify-center relative overflow-hidden">
           <span class="absolute -top-2 -left-2 w-9 h-7 bg-white/35 rounded-full blur-[2px] pointer-events-none"></span>
@@ -211,13 +209,11 @@
             <circle cx="22" cy="9.8" r="1.4" fill="#FFFFFF" />
           </svg>
         </div>
-
         <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#0A0A0A]">
           SocialBest <span class="text-[#FF0033]">Downloader</span>
         </span>
       </a>
 
-      <!-- Center: Notched Crystal Glass Pill Bar -->
       <nav aria-label="Main Navigation" class="hidden md:flex items-center justify-center">
         <div id="notchNav" class="notch-nav-shell">
           <div id="notchPuck" class="notch-circle-puck" aria-hidden="true">
@@ -275,13 +271,22 @@
         </div>
       </nav>
 
-      <!-- Right: How to Download Glass Pill -->
-      <div class="flex items-center shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <a href="index.html#how-to-download" class="how-pill-btn text-xs sm:text-sm font-bold text-[#0A0A0A] px-4 sm:px-5 py-2.5 rounded-full whitespace-nowrap">
           How to Download ↓
         </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-white border border-[#E4E4E7] flex items-center justify-center text-[#0A0A0A]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
       </div>
+    </div>
 
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-[#E4E4E7] px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Home</a>
+      <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">About</a>
+      <a href="privacy.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Privacy</a>
+      <a href="terms.html" class="block px-3 py-2 rounded-lg text-sm font-extrabold text-[#FF0033] bg-[#FFF1F2]">Terms</a>
+      <a href="blog.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Guides</a>
     </div>
   </header>
 
@@ -305,28 +310,28 @@
         <section>
           <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">1. Permitted Use &amp; Public Content Only</h2>
           <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
-            SocialBest Downloader is provided for personal, non-commercial viewing, archiving, or reference of publicly accessible YouTube videos and Shorts where permitted. You are solely responsible for ensuring your use complies with YouTube's Terms of Service, copyright laws, and local regulations.
+            SocialBest Downloader is provided for personal, non-commercial viewing, archiving, or reference of publicly accessible TikTok videos and photo posts where permitted. You are solely responsible for ensuring your use complies with TikTok's Terms of Service, copyright laws, and local regulations.
           </p>
         </section>
 
         <section class="border-t border-[#E4E4E7] pt-6">
           <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">2. Copyright &amp; Creator Rights</h2>
           <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
-            All videos, audio tracks, thumbnails, and content remain the intellectual property of their respective creators or rights holders. Do not republish, monetize, or distribute someone else's work without explicit permission or Creative Commons / fair-use authorization.
+            All videos, photos, audio tracks, and content remain the intellectual property of their respective creators or rights holders. Do not republish, monetize, or distribute someone else's work without explicit permission or fair-use authorization.
           </p>
         </section>
 
         <section class="border-t border-[#E4E4E7] pt-6">
           <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">3. Prohibited Activities</h2>
           <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
-            You agree not to use this service to bypass DRM or privacy restrictions, download private or paywalled member videos, send automated flood requests, or interfere with site availability and security.
+            You agree not to use this service to bypass privacy restrictions, download private or friends-only posts, send automated flood requests, or interfere with site availability and security.
           </p>
         </section>
 
         <section class="border-t border-[#E4E4E7] pt-6">
           <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">4. Availability &amp; Disclaimer</h2>
           <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
-            The service is offered on an "as-is" and "as-available" basis. Because third-party video platforms frequently update stream signatures and rate limits, extraction availability may vary without prior notice.
+            The service is offered on an "as-is" and "as-available" basis. Because third-party social media platforms frequently update stream endpoints and rate limits, extraction availability may vary without prior notice.
           </p>
         </section>
       </div>
@@ -349,7 +354,7 @@
         <a href="blog.html" class="hover:text-[#FF0033] transition">Blog &amp; Guides</a>
       </div>
       <p class="text-xs text-[#52525B] pt-1">
-        SocialBest Downloader is not affiliated with YouTube or Google LLC. Please respect creator copyrights and only extract public content you have rights to download.
+        SocialBest Downloader is not affiliated with TikTok or ByteDance Ltd. Please respect creator copyrights and only extract public content you have rights to download.
       </p>
     </div>
   </footer>
@@ -408,6 +413,10 @@
         positionIndicator(currentActive);
       });
     })();
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    });
   </script>
 </body>
 </html>
