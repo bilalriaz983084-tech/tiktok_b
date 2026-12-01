@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog & Guides - SocialBest Downloader</title>
+  <title>Blog &amp; Guides - SocialBest Downloader</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -199,8 +199,6 @@
   <!-- FULL NAVBAR -->
   <header class="crystal-navbar w-full sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[86px] flex items-center justify-between gap-3">
-
-      <!-- Left: 3D Badge + SocialBest Downloader -->
       <a href="index.html" class="flex items-center gap-3 group shrink-0">
         <div class="icon-3d-badge w-11 h-11 rounded-2xl flex items-center justify-center relative overflow-hidden">
           <span class="absolute -top-2 -left-2 w-9 h-7 bg-white/35 rounded-full blur-[2px] pointer-events-none"></span>
@@ -211,13 +209,11 @@
             <circle cx="22" cy="9.8" r="1.4" fill="#FFFFFF" />
           </svg>
         </div>
-
         <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#0A0A0A]">
           SocialBest <span class="text-[#FF0033]">Downloader</span>
         </span>
       </a>
 
-      <!-- Center: Notched Crystal Glass Pill Bar -->
       <nav aria-label="Main Navigation" class="hidden md:flex items-center justify-center">
         <div id="notchNav" class="notch-nav-shell">
           <div id="notchPuck" class="notch-circle-puck" aria-hidden="true">
@@ -275,13 +271,22 @@
         </div>
       </nav>
 
-      <!-- Right: How to Download Glass Pill -->
-      <div class="flex items-center shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <a href="index.html#how-to-download" class="how-pill-btn text-xs sm:text-sm font-bold text-[#0A0A0A] px-4 sm:px-5 py-2.5 rounded-full whitespace-nowrap">
           How to Download ↓
         </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-white border border-[#E4E4E7] flex items-center justify-center text-[#0A0A0A]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
       </div>
+    </div>
 
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-[#E4E4E7] px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Home</a>
+      <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">About</a>
+      <a href="privacy.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Privacy</a>
+      <a href="terms.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0A0A0A] hover:bg-[#F8FAFC]">Terms</a>
+      <a href="blog.html" class="block px-3 py-2 rounded-lg text-sm font-extrabold text-[#FF0033] bg-[#FFF1F2]">Guides</a>
     </div>
   </header>
 
@@ -297,7 +302,7 @@
           Blog &amp; <span class="text-[#FF0033]">Guides</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-[#3F3F46] max-w-2xl mx-auto font-medium">
-          Practical guides on copying clean YouTube video &amp; Shorts URLs, picking the best MP4 or audio formats, and keeping your downloads organized.
+          Practical guides on copying clean TikTok video &amp; photo carousel URLs, saving individual slides, and keeping your media organized.
         </p>
       </div>
 
@@ -308,10 +313,10 @@
               Links &amp; URLs
             </span>
             <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">
-              How to Copy a Clean YouTube Video or Shorts Link
+              How to Copy a Clean TikTok Video or Photo Link
             </h2>
             <p class="text-sm text-[#3F3F46] leading-relaxed">
-              In the YouTube mobile app, tap <strong>Share</strong> below the video or Short and choose <strong>Copy link</strong> (<code>youtu.be/...</code>). On desktop browsers, copy the URL directly from the address bar (<code>youtube.com/watch?v=...</code> or <code>/shorts/...</code>) and paste it into the extractor.
+              In the TikTok mobile app, tap the <strong>Share</strong> arrow on the right side of the post and choose <strong>Copy link</strong> (<code>vm.tiktok.com/...</code> or <code>vt.tiktok.com/...</code>). On desktop browsers, copy the full URL from the address bar (<code>tiktok.com/@user/video/...</code> or <code>/photo/...</code>).
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-[#E4E4E7] text-xs font-bold text-[#FF0033]">
@@ -322,34 +327,34 @@
         <article class="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold bg-[#FFF1F2] border border-[#FECDD3] text-[#FF0033] px-3 py-1 rounded-full mb-3">
-              Video Resolutions
+              Photo Carousels
             </span>
             <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">
-              Choosing Between 1080p Full HD, 720p, and 480p MP4
+              Downloading Multi-Photo TikTok Slideshows (/photo/)
             </h2>
             <p class="text-sm text-[#3F3F46] leading-relaxed">
-              Use <strong>1080p MP4</strong> when saving clips for editing or large-screen playback. If you are on mobile data or want smaller file sizes for quick reference, <strong>720p</strong> or <strong>480p</strong> balances sharp clarity with fast download speeds.
+              When you paste a TikTok <code>/photo/</code> link, SocialBest extracts every image slide in the carousel so you can preview thumbnails and save individual JPGs or download all slides in one click.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-[#E4E4E7] text-xs font-bold text-[#FF0033]">
-            Guide #02 • Resolution Selection
+            Guide #02 • Carousel Slides
           </div>
         </article>
 
         <article class="bg-white border border-[#E4E4E7] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold bg-[#0A0A0A] text-white px-3 py-1 rounded-full mb-3">
-              Audio Extraction
+              Video Quality
             </span>
             <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">
-              Extracting Audio Tracks (M4A / MP3) for Offline Study
+              Saving Original MP4 Clips for Editing Reference
             </h2>
             <p class="text-sm text-[#3F3F46] leading-relaxed">
-              When listening to lectures, interviews, or podcasts on the go, choose an audio-only format from the extracted list to save storage space while keeping crisp voice clarity.
+              Standard TikTok video posts are extracted in their original MP4 stream format so you can review transitions, pacing, or tutorials smoothly across desktop and mobile players.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-[#E4E4E7] text-xs font-bold text-[#FF0033]">
-            Guide #03 • Audio Formats
+            Guide #03 • MP4 Video Streams
           </div>
         </article>
 
@@ -359,10 +364,10 @@
               File Organization
             </span>
             <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">
-              Organizing Downloaded Clips &amp; Reference Assets
+              Organizing Downloaded Videos &amp; Carousel Images
             </h2>
             <p class="text-sm text-[#3F3F46] leading-relaxed">
-              Keep your downloads tidy by sorting saved files into topic folders (such as <em>Tutorials</em>, <em>Editing B-Roll</em>, or <em>Lectures</em>) right after downloading so your browser Downloads folder stays clutter-free.
+              Each downloaded slide is automatically numbered in sequence (<code>_01</code>, <code>_02</code>, etc.) so multi-photo posts stay in exact slideshow order inside your Downloads folder.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-[#E4E4E7] text-xs font-bold text-[#FF0033]">
@@ -373,7 +378,7 @@
 
       <div class="mt-10 text-center">
         <a href="index.html" class="inline-block bg-[#FF0033] hover:bg-[#D90429] text-white font-extrabold text-sm sm:text-base px-7 py-3 rounded-xl shadow-md transition">
-          Try the YouTube Extractor Now
+          Try the TikTok Extractor Now
         </a>
       </div>
     </div>
@@ -395,7 +400,7 @@
         <a href="blog.html" class="text-[#FF0033] font-bold underline underline-offset-2 transition">Blog &amp; Guides</a>
       </div>
       <p class="text-xs text-[#52525B] pt-1">
-        SocialBest Downloader is not affiliated with YouTube or Google LLC. Please respect creator copyrights and only extract public content you have rights to download.
+        SocialBest Downloader is not affiliated with TikTok or ByteDance Ltd. Please respect creator copyrights and only extract public content you have rights to download.
       </p>
     </div>
   </footer>
@@ -454,6 +459,10 @@
         positionIndicator(currentActive);
       });
     })();
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    });
   </script>
 </body>
 </html>
