@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service - SocialBest Downloader</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pure-white: #FFFFFF;
+      --soft-light: #F8FAFC;
+      --surface-gray: #F1F5F9;
+      --accent-red: #FF0033;
+      --accent-red-hover: #D90429;
+      --ink-black: #0A0A0A;
+      --ink-charcoal: #3F3F46;
+      --border-light: #E4E4E7;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+      color: var(--ink-black);
+      overflow-x: hidden;
+    }
+
+    .crystal-navbar {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(248, 250, 252, 0.86) 100%
+      );
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-bottom: 1px solid #E4E4E7;
+      box-shadow:
+        0 8px 28px rgba(10, 10, 10, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .icon-3d-badge {
+      background: linear-gradient(145deg, #FF3358 0%, #FF0033 60%, #B91C1C 100%);
+      box-shadow:
+        0 8px 16px rgba(255, 0, 51, 0.25),
+        0 2px 4px rgba(10, 10, 10, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 5px rgba(127, 29, 29, 0.45);
+      transform: perspective(400px) rotateX(6deg) rotateY(-6deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .group:hover .icon-3d-badge {
+      transform: perspective(400px) rotateX(0deg) rotateY(0deg) translateY(-1px) scale(1.04);
+    }
+
+    .notch-nav-shell {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      height: 76px;
+      padding-top: 18px;
+    }
+
+    .notch-nav-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 58px;
+      padding: 0 12px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #E4E4E7;
+      box-shadow:
+        0 6px 20px rgba(10, 10, 10, 0.06),
+        inset 0 1px 2px rgba(255, 255, 255, 0.96);
+      overflow: hidden;
+    }
+
+    .notch-dip {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 74px;
+      height: 36px;
+      border-radius: 0 0 38px 38px;
+      background: linear-gradient(180deg, #F1F5F9 0%, #F8FAFC 100%);
+      border-left: 1.5px solid #D4D4D8;
+      border-right: 1.5px solid #D4D4D8;
+      border-bottom: 1.5px solid #D4D4D8;
+      box-shadow: inset 0 5px 10px rgba(10, 10, 10, 0.08);
+      transform: translateX(0px);
+      transition: transform 0.36s cubic-bezier(0.34, 1.42, 0.64, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .notch-circle-puck {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #27272A 0%, #0A0A0A 80%);
+      border: 3.5px solid #FFFFFF;
+      box-shadow:
+        0 8px 18px rgba(10, 10, 10, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      transform: translateX(0px);
+      transition: transform 0.36s cubic-bezier(0.34, 1.42, 0.64, 1);
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .notch-tab {
+      position: relative;
+      z-index: 3;
+      width: 78px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      gap: 3px;
+      color: #3F3F46;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .notch-tab .tab-ico {
+      position: absolute;
+      top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.32s cubic-bezier(0.34, 1.42, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .notch-tab.is-active .tab-ico {
+      transform: translateY(-23px) scale(1.08);
+      color: #FFFFFF;
+    }
+
+    .notch-tab.is-active .tab-lbl {
+      color: #FF0033;
+      font-weight: 800;
+    }
+
+    .notch-tab:not(.is-active):hover {
+      color: #0A0A0A;
+    }
+
+    .how-pill-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #0A0A0A;
+      box-shadow: 0 4px 14px rgba(10, 10, 10, 0.06);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .how-pill-btn:hover {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .wire-sphere {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      background-image:
+        repeating-radial-gradient(circle at 35% 35%, rgba(255, 0, 51, 0.22) 0px, rgba(255, 0, 51, 0.22) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(0deg, rgba(10, 10, 10, 0.10) 0px, rgba(10, 10, 10, 0.10) 1px, transparent 1px, transparent 4px);
+      box-shadow: inset -5px -5px 14px rgba(10, 10, 10, 0.08);
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .wire-sphere.light-orb { background-color: rgba(241, 245, 249, 0.85); }
+    .wire-sphere.tint-orb { background-color: rgba(255, 241, 242, 0.75); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#FF0033] selection:text-white">
+
+  <!-- FULL NAVBAR -->
+  <header class="crystal-navbar w-full sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[86px] flex items-center justify-between gap-3">
+
+      <!-- Left: 3D Badge + SocialBest Downloader -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="icon-3d-badge w-11 h-11 rounded-2xl flex items-center justify-center relative overflow-hidden">
+          <span class="absolute -top-2 -left-2 w-9 h-7 bg-white/35 rounded-full blur-[2px] pointer-events-none"></span>
+          <svg class="w-6 h-6 drop-shadow-[0_2px_2px_rgba(10,10,10,0.35)]" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4.5" y="4.5" width="23" height="23" rx="6.5" stroke="#FFFFFF" stroke-width="2.5" fill="rgba(255,255,255,0.12)" />
+            <path d="M16 10.5V19.5M16 19.5L12.3 15.8M16 19.5L19.7 15.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.5 22.5H20.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" />
+            <circle cx="22" cy="9.8" r="1.4" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+        <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#0A0A0A]">
+          SocialBest <span class="text-[#FF0033]">Downloader</span>
+        </span>
+      </a>
+
+      <!-- Center: Notched Crystal Glass Pill Bar -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center justify-center">
+        <div id="notchNav" class="notch-nav-shell">
+          <div id="notchPuck" class="notch-circle-puck" aria-hidden="true">
+            <span id="puckIcon"></span>
+          </div>
+
+          <div id="notchBar" class="notch-nav-bar">
+            <div id="notchDip" class="notch-dip" aria-hidden="true"></div>
+
+            <a href="index.html" data-index="0" class="notch-tab" title="Home">
+              <span class="tab-ico">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Home</span>
+            </a>
+
+            <a href="about.html" data-index="1" class="notch-tab" title="About">
+              <span class="tab-ico">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <span class="tab-lbl">About</span>
+            </a>
+
+            <a href="privacy.html" data-index="2" class="notch-tab" title="Privacy">
+              <span class="tab-ico">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V7l7-4z" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Privacy</span>
+            </a>
+
+            <a href="terms.html" data-index="3" class="notch-tab is-active" title="Terms">
+              <span class="tab-ico">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Terms</span>
+            </a>
+
+            <a href="blog.html" data-index="4" class="notch-tab" title="Guides">
+              <span class="tab-ico">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Guides</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Right: How to Download Glass Pill -->
+      <div class="flex items-center shrink-0">
+        <a href="index.html#how-to-download" class="how-pill-btn text-xs sm:text-sm font-bold text-[#0A0A0A] px-4 sm:px-5 py-2.5 rounded-full whitespace-nowrap">
+          How to Download ↓
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow relative py-14 sm:py-20 px-4 overflow-hidden">
+    <div class="wire-sphere light-orb w-11 h-11 top-14 left-[11%]" style="animation-delay: 0.5s;"></div>
+    <div class="wire-sphere tint-orb w-12 h-12 top-48 right-[11%]" style="animation-delay: 1.9s;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#FF0033]">Acceptable Use &amp; Guidelines</span>
+        <h1 class="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
+          Terms of <span class="text-[#FF0033]">Service</span>
+        </h1>
+        <p class="mt-3 text-sm text-[#3F3F46] font-medium">
+          Please review these terms before using SocialBest Downloader.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-lg space-y-6">
+        <section>
+          <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">1. Permitted Use &amp; Public Content Only</h2>
+          <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            SocialBest Downloader is provided for personal, non-commercial viewing, archiving, or reference of publicly accessible YouTube videos and Shorts where permitted. You are solely responsible for ensuring your use complies with YouTube's Terms of Service, copyright laws, and local regulations.
+          </p>
+        </section>
+
+        <section class="border-t border-[#E4E4E7] pt-6">
+          <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">2. Copyright &amp; Creator Rights</h2>
+          <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            All videos, audio tracks, thumbnails, and content remain the intellectual property of their respective creators or rights holders. Do not republish, monetize, or distribute someone else's work without explicit permission or Creative Commons / fair-use authorization.
+          </p>
+        </section>
+
+        <section class="border-t border-[#E4E4E7] pt-6">
+          <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">3. Prohibited Activities</h2>
+          <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            You agree not to use this service to bypass DRM or privacy restrictions, download private or paywalled member videos, send automated flood requests, or interfere with site availability and security.
+          </p>
+        </section>
+
+        <section class="border-t border-[#E4E4E7] pt-6">
+          <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-2">4. Availability &amp; Disclaimer</h2>
+          <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            The service is offered on an "as-is" and "as-available" basis. Because third-party video platforms frequently update stream signatures and rate limits, extraction availability may vary without prior notice.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-[#E4E4E7] py-8 px-4 text-center text-sm text-[#0A0A0A]">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <p class="text-[#0A0A0A] font-semibold">
+        © 2026 SocialBest Media Tools. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[#3F3F46] font-medium">
+        <a href="about.html" class="hover:text-[#FF0033] transition">About Us</a>
+        <span class="text-[#A1A1AA]">•</span>
+        <a href="privacy.html" class="hover:text-[#FF0033] transition">Privacy Policy</a>
+        <span class="text-[#A1A1AA]">•</span>
+        <a href="terms.html" class="text-[#FF0033] font-bold underline underline-offset-2 transition">Terms of Service</a>
+        <span class="text-[#A1A1AA]">•</span>
+        <a href="blog.html" class="hover:text-[#FF0033] transition">Blog &amp; Guides</a>
+      </div>
+      <p class="text-xs text-[#52525B] pt-1">
+        SocialBest Downloader is not affiliated with YouTube or Google LLC. Please respect creator copyrights and only extract public content you have rights to download.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function initNotchedNav() {
+      const items = Array.from(document.querySelectorAll('#notchNav .notch-tab'));
+      const puck = document.getElementById('notchPuck');
+      const puckIcon = document.getElementById('puckIcon');
+      const dip = document.getElementById('notchDip');
+
+      if (!items.length || !puck || !dip) return;
+
+      function positionIndicator(targetItem) {
+        const itemCenter = targetItem.offsetLeft + targetItem.offsetWidth / 2;
+        const puckX = itemCenter - puck.offsetWidth / 2;
+        const dipX = itemCenter - dip.offsetWidth / 2;
+
+        puck.style.transform = `translateX(${puckX}px)`;
+        dip.style.transform = `translateX(${dipX}px)`;
+
+        const svg = targetItem.querySelector('.tab-ico svg');
+        if (svg && puckIcon) {
+          puckIcon.innerHTML = svg.outerHTML;
+        }
+      }
+
+      const activeItem = items.find(el => el.classList.contains('is-active')) || items[0];
+      positionIndicator(activeItem);
+
+      items.forEach(item => {
+        item.addEventListener('mouseenter', () => positionIndicator(item));
+        item.addEventListener('focus', () => positionIndicator(item));
+        item.addEventListener('click', (e) => {
+          items.forEach(el => el.classList.remove('is-active'));
+          item.classList.add('is-active');
+          positionIndicator(item);
+
+          const href = item.getAttribute('href');
+          if (href && href !== 'terms.html' && !href.startsWith('#')) {
+            e.preventDefault();
+            setTimeout(() => {
+              window.location.href = href;
+            }, 220);
+          }
+        });
+      });
+
+      document.getElementById('notchNav').addEventListener('mouseleave', () => {
+        const currentActive = items.find(el => el.classList.contains('is-active')) || items[0];
+        positionIndicator(currentActive);
+      });
+
+      window.addEventListener('resize', () => {
+        const currentActive = items.find(el => el.classList.contains('is-active')) || items[0];
+        positionIndicator(currentActive);
+      });
+    })();
+  </script>
+</body>
+</html>
