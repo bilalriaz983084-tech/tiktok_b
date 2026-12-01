@@ -1,17 +1,13 @@
-
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 
-from tiktok import (
-    extract_tiktok_info,
-    download_tiktok_media
-)
+from tiktok import extract_tiktok_info
 
 app = FastAPI(
-    title="TikTok Downloader API",
-    description="Extract and download TikTok videos and photos",
-    version="1.0.0"
+    title="SocialBest TikTok API",
+    description="Extract TikTok video and photo carousel media metadata and URLs",
+    version="1.1.0",
 )
 
 app.add_middleware(
@@ -31,7 +27,7 @@ class TikTokRequest(BaseModel):
 def home():
     return {
         "success": True,
-        "message": "TikTok Downloader Backend is running"
+        "message": "SocialBest TikTok API is running",
     }
 
 
@@ -41,26 +37,9 @@ def health():
 
 
 @app.post("/extract")
-def extract(request: TikTokRequest):
+@app.post("/api/extract")
+def extract(payload: TikTokRequest):
     try:
-        result = extract_tiktok_info(str(request.url))
-        return result
-
+        return extract_tiktok_info(str(payload.url))
     except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
-
-
-@app.post("/download")
-def download(request: TikTokRequest):
-    try:
-        result = download_tiktok_media(str(request.url))
-        return result
-
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+        raise HTTPException(status_code=400, detail=str(e))
